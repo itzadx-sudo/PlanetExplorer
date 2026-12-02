@@ -89,6 +89,7 @@ def main() -> None:
     # backend.app reads these at import time.
     os.environ["MODEL_PATH"] = str(ckpt)
     os.environ["DATASET_PATH"] = str(TEST_PATH)
+    print("[app] Loading libraries and model (the first run in a new environment can take a minute)...")
     from backend.app import app
 
     url = f"http://localhost:{args.port}"

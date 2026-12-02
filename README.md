@@ -27,8 +27,8 @@ Each signal shows how confident the model is, with a **High**, **Medium** or **L
 | macOS | Apple Silicon, Python 3.11 | MLX |
 | Linux | Python 3.11, NVIDIA GPU optional | PyTorch on CUDA, or CPU |
 
-Training and predictions run on your own machine. The only download is the Kepler data from the
-NASA Exoplanet Archive on the first run.
+Training and predictions run on your own machine. The Kepler data and a trained model come with
+the project, so Lumina doesn’t need to download anything to run.
 
 ## Setup
 
@@ -49,20 +49,22 @@ NASA Exoplanet Archive on the first run.
 
 4. Lumina opens in your browser at [localhost:8080](http://localhost:8080).
 
-The first run downloads the data and trains the model, which takes a few minutes. Later runs reuse
-the saved model and start in seconds.
+Lumina starts in seconds, using the trained model in `artifacts/` and the Kepler data in `data/`.
+If either one is missing, `app.py` downloads the data or trains a new model first, which takes a few
+minutes.
 
 ## Commands
 
 | Command | Action |
 | --- | --- |
-| `python app.py` | Start Lumina, training a model first if none is saved |
-| `python app.py --retrain` | Train a new model even if one is saved |
-| `python app.py --redownload` | Download the Kepler data again |
+| `python app.py` | Start Lumina with the saved model |
+| `python app.py --retrain` | Train a new model and start Lumina with it |
+| `python app.py --redownload --retrain` | Download the latest Kepler data, then train a new model on it |
 | `python app.py --port 9000` | Use a different port |
 | `python app.py --no-browser` | Don’t open the browser automatically |
 
-Saved models are stored in `artifacts/` and the data in `data/`. Press **Ctrl+C** to stop Lumina.
+When you download the data again, always retrain too. The saved model only matches the data it was
+trained on. Press **Ctrl+C** to stop Lumina.
 
 ## Version history
 

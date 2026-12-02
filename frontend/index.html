@@ -49,7 +49,6 @@
             </div>
             <div class="nav-right">
                 <span class="nav-badge">NASA Space Apps 2025</span>
-                <div class="nav-team">Five Guys</div>
             </div>
         </div>
     </nav>
@@ -66,7 +65,7 @@
             <div class="glass-card main-card">
                 <span class="sparkles-icon">✨</span>
                 <h2>Begin Your Exploration</h2>
-                <p>Using 30 curated astrophysical features from NASA's Kepler telescope, our ResidualMLP model classifies 726 Kepler Objects of Interest into three categories with high accuracy.</p>
+                <p>Using 33 measurements from NASA's Kepler telescope, our ResidualMLP model classifies 957 held-out Kepler Objects of Interest into three categories.</p>
                 <button class="cta-button" onclick="analyzeDataset()">
                     Analyze Dataset
                 </button>
@@ -79,7 +78,7 @@
                         <span class="feature-icon">🤖</span>
                     </div>
                     <h3>ResidualMLP Model</h3>
-                    <p>Deep neural network with 4 residual blocks trained on 5,557 labeled Kepler observations with class-balanced cross-entropy loss.</p>
+                    <p>Deep neural network with 4 residual blocks trained on 7,316 labeled Kepler observations with class-balanced cross-entropy loss.</p>
                     <div class="feature-stat">
                         <span class="stat-num">4×</span>
                         <span class="stat-desc">Residual Blocks</span>
@@ -90,9 +89,9 @@
                         <span class="feature-icon">🛸</span>
                     </div>
                     <h3>NASA Kepler Data</h3>
-                    <p>30 zero-missing-value features sourced directly from the NASA Exoplanet Archive TAP API, covering orbital, stellar, and photometric parameters.</p>
+                    <p>33 features sourced directly from the NASA Exoplanet Archive TAP API, covering transit, stellar, and centroid measurements plus Kepler's false-positive flags.</p>
                     <div class="feature-stat">
-                        <span class="stat-num">30</span>
+                        <span class="stat-num">33</span>
                         <span class="stat-desc">Astrophysical Features</span>
                     </div>
                 </div>
@@ -103,7 +102,7 @@
                     <h3>3-Class Detection</h3>
                     <p>Classifies each KOI as Confirmed exoplanet, Candidate requiring follow-up, or False Positive — with interpretable confidence scores.</p>
                     <div class="feature-stat">
-                        <span class="stat-num">726</span>
+                        <span class="stat-num">957</span>
                         <span class="stat-desc">Test Objects</span>
                     </div>
                 </div>
@@ -112,18 +111,18 @@
             <!-- Stats Strip -->
             <div class="glass-card stats-strip">
                 <div class="strip-stat">
-                    <span class="strip-num">6,283</span>
+                    <span class="strip-num">9,564</span>
                     <span class="strip-label">Total KOI Records</span>
                 </div>
                 <div class="strip-divider"></div>
                 <div class="strip-stat">
-                    <span class="strip-num">5,557</span>
+                    <span class="strip-num">7,316</span>
                     <span class="strip-label">Training Samples</span>
                 </div>
                 <div class="strip-divider"></div>
                 <div class="strip-stat">
-                    <span class="strip-num">0%</span>
-                    <span class="strip-label">Missing Values</span>
+                    <span class="strip-num">90 / 10</span>
+                    <span class="strip-label">Train / Test Split</span>
                 </div>
                 <div class="strip-divider"></div>
                 <div class="strip-stat">
@@ -140,14 +139,14 @@
                         <div class="step-num">01</div>
                         <div class="step-icon">📡</div>
                         <div class="step-title">Data Acquisition</div>
-                        <div class="step-desc">Kepler KOI data fetched from NASA Exoplanet Archive with 30 curated features and zero missing values</div>
+                        <div class="step-desc">Kepler KOI data fetched from the NASA Exoplanet Archive, keeping 33 transit, stellar, and false-positive-flag features</div>
                     </div>
                     <div class="step-arrow">→</div>
                     <div class="step-card glass-card">
                         <div class="step-num">02</div>
                         <div class="step-icon">⚙️</div>
                         <div class="step-title">Preprocessing</div>
-                        <div class="step-desc">StandardScaler normalization, feature selection, and stratified 90/10 train-test split</div>
+                        <div class="step-desc">Stratified 90/10 train-test split, missing values filled with training medians, then StandardScaler normalization</div>
                     </div>
                     <div class="step-arrow">→</div>
                     <div class="step-card glass-card">
@@ -270,7 +269,7 @@
                 </div>
                 <div class="row-nav-group">
                     <button class="nav-btn" onclick="previousRow()" id="prevBtn">← Prev</button>
-                    <div class="row-indicator" id="rowIndicator">1 / 726</div>
+                    <div class="row-indicator" id="rowIndicator">1 / 957</div>
                     <button class="nav-btn" onclick="nextRow()" id="nextBtn">Next →</button>
                 </div>
                 <div class="jump-group">

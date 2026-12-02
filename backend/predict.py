@@ -84,6 +84,7 @@ def _load_mlx(checkpoint_path: Path):
     config = ModelConfig(**ckpt["config"])
     mlx_model = build_mlx_model(ckpt["input_dim"], ckpt["n_classes"], config)
     copy_pytorch_weights_to_mlx(mlx_model, ckpt["state_dict"], config)
+    mlx_model.eval()  # MLX modules start in training mode; without this, dropout stays on at inference
     mx.eval(mlx_model.parameters())
     return mlx_model, config, ckpt["preprocessor"], ckpt["class_names"]
 

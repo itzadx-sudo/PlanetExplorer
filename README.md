@@ -1,44 +1,84 @@
-# PlanetExplorer
+# Lumina (formerly PlanetExplorer)
 
-When a planet passes in front of its star, it can leave a small dip in the star’s brightness. Other effects can produce similar signals. For the 2025 NASA Space Apps Challenge, Team Five Guys built PlanetExplorer to explore how a model classifies signals already catalogued by the Kepler mission. The browser interface is called **Lumina**.
+Lumina uses a neural network to sort exoplanet signals from NASA’s Kepler mission into **Confirmed** planets, **Candidates** and **False Positives**. It was built for the 2025 NASA Space Apps Challenge, *A World Away: Hunting for Exoplanets with AI*.
 
 ## How it works
 
-### Start with Kepler’s observations
+### Analyze the Kepler dataset
 
-Open Lumina and select **Analyze Dataset**. It runs the classifier on a held-out set of Kepler Objects of Interest (KOIs) from the NASA Exoplanet Archive. Each row includes measurements such as how much the star dimmed during a transit, along with the archive’s existing false-positive flags.
+Open Lumina and select **Analyze Dataset**. The model classifies 957 Kepler Objects of Interest (KOIs) that it didn’t see during training. Each one is a dip in a star’s brightness that might be a planet passing in front of it.
 
 ![Lumina’s analysis screen while the Kepler dataset loads](./docs/images/lumina-analysis.jpg)
 
-### See how the model classified the dataset
+### Review the results
 
-The results dashboard counts how many rows the model labelled **Confirmed**, **Candidate**, or **False Positive**. Filter to **Candidate** to browse those predictions, or use the row controls to move through the full set.
+The results dashboard counts how many signals the model put in each group. Filter to one group, or step through the signals one at a time.
 
-### Look closer at a prediction
+### Check a prediction
 
-Each row shows the model’s confidence and the gap between its two highest class scores. The **High**, **Medium**, and **Low** labels use both numbers, so you can see when the top two predictions were close. Download a text report for the current row or export all predictions as a CSV.
+Each signal shows how confident the model is, with a **High**, **Medium** or **Low** label. Download a report for one signal or export every prediction as a CSV.
 
 ![Lumina’s results dashboard showing class totals, a candidate prediction with its confidence and margin, and export controls](./docs/images/lumina-results.jpg)
 
-## Quick start
+## Platforms
 
-Use **Python 3.11** with pip and an internet connection for the first data download. Run these commands from a terminal on macOS or Linux.
+| Platform | Requirements | Training backend |
+| --- | --- | --- |
+| macOS | Apple Silicon, Python 3.11 | MLX |
+| Linux | Python 3.11, NVIDIA GPU optional | PyTorch on CUDA, or CPU |
 
-```bash
-git clone https://github.com/itzadx-sudo/PlanetExplorer.git
-cd PlanetExplorer
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python data/download.py
-python model/train.py
-python web.py
-```
+Training and predictions run on your own machine. The only download is the Kepler data from the
+NASA Exoplanet Archive on the first run.
 
-Training saves a checkpoint in `artifacts/`. The launcher loads the newest checkpoint in that folder and opens [Lumina on port 8080](http://localhost:8080). For later sessions, activate the same environment and run `python web.py` again. Press **Ctrl+C** to stop the server.
+## Setup
 
-## Behind the predictions
+1. Install Python 3.11.
+2. Create an environment and install the dependencies:
 
-[The data script](data/download.py) downloads the cumulative KOI table and uses a stratified 90/10 train/test split. [The training script](model/train.py) holds out part of the training data for validation, fills missing feature values with training-set medians, and scales the inputs. It trains a residual multilayer perceptron with a class-weighted loss and chooses the checkpoint based on validation macro F1.
+   ```bash
+   python3.11 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-[The Flask app](backend/app.py) serves the Lumina interface and runs inference on the test split. The model learns from Kepler’s catalogue dispositions, which are the reference labels for this project.
+3. From the project folder, run:
+
+   ```bash
+   python app.py
+   ```
+
+4. Lumina opens in your browser at [localhost:8080](http://localhost:8080).
+
+The first run downloads the data and trains the model, which takes a few minutes. Later runs reuse
+the saved model and start in seconds.
+
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `python app.py` | Start Lumina, training a model first if none is saved |
+| `python app.py --retrain` | Train a new model even if one is saved |
+| `python app.py --redownload` | Download the Kepler data again |
+| `python app.py --port 9000` | Use a different port |
+| `python app.py --no-browser` | Don’t open the browser automatically |
+
+Saved models are stored in `artifacts/` and the data in `data/`. Press **Ctrl+C** to stop Lumina.
+
+## Version history
+
+- October 2025: first version, built as PlanetExplorer during the NASA Space Apps Challenge.
+- May 2026: interface and model accuracy improvements.
+- December 2026: renamed to Lumina, with one command that downloads, trains and starts the app.
+
+## Testing
+
+macOS passed our tests. Testing checked the data download, training, reusing a saved model, and
+predictions on all 957 test signals. Linux has not been tested yet.
+
+| Platform | Tested setup | Result |
+| --- | --- | --- |
+| macOS | macOS 27.2.1 on Apple Silicon, using Python 3.11, MLX 0.32.5 and PyTorch 2.1.0 | Passed |
+
+In that test run, the model classified 91.1% of the test signals correctly. It caught 99% of false
+positives. Telling Confirmed planets from Candidates is harder, because the difference often depends
+on follow-up observations that the Kepler measurements don’t include.
